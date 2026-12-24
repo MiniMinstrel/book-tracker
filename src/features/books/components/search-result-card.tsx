@@ -41,7 +41,9 @@ export function SearchResultCard({
           <Text style={[styles.pages, { color: theme.textMuted }]}>
             {book.totalPages} pages
           </Text>
-          {inLibrary && book.deadline && <PagesPerDay book={book} />}
+          {inLibrary && book.deadline && (
+            <PagesPerDay book={book} variant="pill" />
+          )}
         </View>
       </Pressable>
 

@@ -30,8 +30,11 @@ export const Colors = {
 
     // Status colors
     success: '#65765B',
+    successLight: '#E1E8DA',
     warning: '#B88949',
+    warningLight: '#F3E7D2',
     error: '#B65F50',
+    errorLight: '#F4DFDA',
 
     // Borders and accents
     border: '#E2D9CB',
@@ -59,8 +62,11 @@ export const Colors = {
 
     // Status colors
     success: '#91A184',
+    successLight: '#394536',
     warning: '#D2AA6D',
+    warningLight: '#4C3F2C',
     error: '#D18170',
+    errorLight: '#52332D',
 
     // Borders and accents
     border: '#4B433A',

@@ -24,7 +24,7 @@ export function BookCard({ book, onPress }: BookCardProps) {
         { backgroundColor: theme.surface },
         pressed && onPress && styles.pressed,
       ]}>
-      <BookCover book={book} />
+      <BookCover book={book} width={66} height={98} />
       <View style={styles.details}>
         <Text style={[styles.title, { color: theme.text }]} numberOfLines={2}>
           {book.title}
@@ -34,13 +34,13 @@ export function BookCard({ book, onPress }: BookCardProps) {
           numberOfLines={1}>
           {book.author}
         </Text>
-        <PagesPerDay book={book} />
         <ReadingProgress
           currentPage={book.currentPage ?? 0}
           totalPages={book.totalPages}
         />
         <DeadlineBadge deadline={book.deadline} />
       </View>
+      <PagesPerDay book={book} />
     </Pressable>
   );
 }
@@ -48,17 +48,19 @@ export function BookCard({ book, onPress }: BookCardProps) {
 const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
+    alignItems: "center",
     padding: 12,
     borderRadius: 16,
-    gap: 14,
+    gap: 10,
   },
   pressed: {
     opacity: 0.85,
   },
   details: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: "center",
-    gap: 5,
+    gap: 6,
+    width: "25%",
   },
   title: {
     fontSize: 14,

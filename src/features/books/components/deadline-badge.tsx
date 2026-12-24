@@ -5,6 +5,7 @@ import {
   formatDueDate,
   getDeadlineStatus,
 } from "@/features/books/utils/deadline";
+import { getStatusColors } from "@/features/books/utils/status-colors";
 import { useTheme } from "@/hooks/use-theme";
 
 type DeadlineBadgeProps = {
@@ -14,21 +15,19 @@ type DeadlineBadgeProps = {
 export function DeadlineBadge({ deadline }: DeadlineBadgeProps) {
   const theme = useTheme();
   const status = getDeadlineStatus(deadline);
-  const statusColor =
-    status === "overdue"
-      ? theme.error
-      : status === "attention"
-        ? theme.warning
-        : theme.textSecondary;
+  const colors = getStatusColors(status, theme);
 
   return (
-    <View
-      style={[styles.badge, { backgroundColor: theme.backgroundElement }]}>
-      <Text style={[styles.date, { color: deadline ? theme.text : theme.textSecondary }]}>
+    <View style={[styles.box, { backgroundColor: colors.background }]}>
+      <Text
+        style={[
+          styles.date,
+          { color: deadline ? theme.text : theme.textSecondary },
+        ]}>
         {formatDueDate(deadline)}
       </Text>
       {deadline && (
-        <Text style={[styles.status, { color: statusColor }]}>
+        <Text style={[styles.status, { color: colors.accent }]}>
           {formatDaysRemaining(deadline)}
         </Text>
       )}
@@ -37,21 +36,21 @@ export function DeadlineBadge({ deadline }: DeadlineBadgeProps) {
 }
 
 const styles = StyleSheet.create({
-  badge: {
-    alignSelf: "flex-start",
+  box: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+    alignSelf: "flex-start",
     paddingHorizontal: 9,
     paddingVertical: 6,
-    borderRadius: 20,
+    borderRadius: 10,
+    gap: 6,
+    width: "100%",
   },
   date: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "600",
   },
   status: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "700",
   },
 });

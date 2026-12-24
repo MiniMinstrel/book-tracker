@@ -60,7 +60,7 @@ export default function BookOverviewScreen() {
                 <Text style={[styles.author, { color: theme.textSecondary }]}>
                   {book.author}
                 </Text>
-                {inLibrary && <PagesPerDay book={book} />}
+                {inLibrary && <PagesPerDay book={book} variant="pill" />}
                 {inLibrary && (
                   <ReadingProgress
                     currentPage={book.currentPage ?? 0}

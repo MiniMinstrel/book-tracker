@@ -10,7 +10,7 @@ type LibraryToggleButtonProps = {
 
 export function LibraryToggleButton({ bookId }: LibraryToggleButtonProps) {
   const theme = useTheme();
-  const { isInLibrary, toggleInLibrary } = useBookLibrary();
+  const { isInLibrary, removeBookFromLibrary, requestAddBook } = useBookLibrary();
   const inLibrary = isInLibrary(bookId);
 
   return (
@@ -19,7 +19,9 @@ export function LibraryToggleButton({ bookId }: LibraryToggleButtonProps) {
       accessibilityLabel={
         inLibrary ? "Remove book from library" : "Add book to library"
       }
-      onPress={() => toggleInLibrary(bookId)}
+      onPress={() =>
+        inLibrary ? removeBookFromLibrary(bookId) : requestAddBook(bookId)
+      }
       style={({ pressed }) => [
         styles.button,
         {

@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { AddBookDialog } from "@/features/books/components/add-book-dialog";
 import { mockBooks } from "@/features/books/data/mock-books";
 import type { Book } from "@/features/books/types/book";
 import { getDashboardData } from "@/features/dashboard/data/get-dashboard-data";
@@ -28,7 +29,8 @@ type BookLibraryState = {
 
 type BookLibraryContextValue = BookLibraryState & {
   isInLibrary: (bookId: string) => boolean;
-  toggleInLibrary: (bookId: string) => void;
+  removeBookFromLibrary: (bookId: string) => void;
+  requestAddBook: (bookId: string) => void;
   updateProgress: (bookId: string, currentPage: number) => void;
 };
 
@@ -38,25 +40,53 @@ export function BookLibraryProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<BookLibraryState>(() => ({
     booksById: getDashboardData().booksById,
     logsByBookId: new Map(),
-    libraryIds: new Set(mockBooks.map((book) => book.id)),
+    libraryIds: new Set(mockBooks.slice(0, 4).map((book) => book.id)),
   }));
+  const [pendingAddBookId, setPendingAddBookId] = useState<string | null>(null);
 
   const isInLibrary = useCallback(
     (bookId: string) => state.libraryIds.has(bookId),
     [state.libraryIds],
   );
 
-  const toggleInLibrary = useCallback((bookId: string) => {
+  const removeBookFromLibrary = useCallback((bookId: string) => {
     setState((current) => {
       const libraryIds = new Set(current.libraryIds);
-      if (libraryIds.has(bookId)) {
-        libraryIds.delete(bookId);
-      } else {
-        libraryIds.add(bookId);
+      libraryIds.delete(bookId);
+
+      const book = current.booksById.get(bookId);
+      let booksById = current.booksById;
+      if (book?.deadline) {
+        booksById = new Map(current.booksById);
+        booksById.set(bookId, { ...book, deadline: null });
       }
-      return { ...current, libraryIds };
+
+      return { ...current, libraryIds, booksById };
     });
   }, []);
+
+  const requestAddBook = useCallback((bookId: string) => {
+    setPendingAddBookId(bookId);
+  }, []);
+
+  const addBookToLibrary = useCallback(
+    (bookId: string, deadline: string | null) => {
+      setState((current) => {
+        const libraryIds = new Set(current.libraryIds);
+        libraryIds.add(bookId);
+
+        const book = current.booksById.get(bookId);
+        let booksById = current.booksById;
+        if (book && book.deadline !== deadline) {
+          booksById = new Map(current.booksById);
+          booksById.set(bookId, { ...book, deadline });
+        }
+
+        return { ...current, libraryIds, booksById };
+      });
+    },
+    [],
+  );
 
   const updateProgress = useCallback((bookId: string, requestedPage: number) => {
     setState((current) => {
@@ -95,13 +125,40 @@ export function BookLibraryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<BookLibraryContextValue>(
-    () => ({ ...state, isInLibrary, toggleInLibrary, updateProgress }),
-    [state, isInLibrary, toggleInLibrary, updateProgress],
+    () => ({
+      ...state,
+      isInLibrary,
+      removeBookFromLibrary,
+      requestAddBook,
+      updateProgress,
+    }),
+    [
+      state,
+      isInLibrary,
+      removeBookFromLibrary,
+      requestAddBook,
+      updateProgress,
+    ],
   );
+
+  const pendingBook = pendingAddBookId
+    ? state.booksById.get(pendingAddBookId)
+    : undefined;
 
   return (
     <BookLibraryContext.Provider value={value}>
       {children}
+      {pendingBook && (
+        <AddBookDialog
+          key={pendingBook.id}
+          bookTitle={pendingBook.title}
+          onAdd={(deadline) => {
+            addBookToLibrary(pendingBook.id, deadline);
+            setPendingAddBookId(null);
+          }}
+          onClose={() => setPendingAddBookId(null)}
+        />
+      )}
     </BookLibraryContext.Provider>
   );
 }

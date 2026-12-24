@@ -56,7 +56,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#F1D7B5",
         totalPages: 450,
         currentPage: 225,
-        deadline: deadlineInDays(14),
+        deadline: null,
     },
     {
         id: "book-6",
@@ -66,7 +66,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#FFF1D9",
         totalPages: 300,
         currentPage: 150,
-        deadline: deadlineInDays(21),
+        deadline: null,
     },
     {
         id: "book-7",
@@ -76,6 +76,6 @@ export const mockBooks: Book[] = [
         coverTextColor: "#E8C9A7",
         totalPages: 350,
         currentPage: 175,
-        deadline: deadlineInDays(30),
+        deadline: null,
     },
 ];

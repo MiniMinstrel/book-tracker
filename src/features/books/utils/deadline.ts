@@ -11,9 +11,12 @@ function startOfDay(date: Date): number {
 
 /** Calendar-day difference between the deadline and `now`, DST-safe. */
 export function getDaysUntilDeadline(
-  deadline: string,
+  deadline: string | null | undefined,
   now: Date = new Date(),
 ): number {
+  if (!deadline) {
+    return Number.POSITIVE_INFINITY;
+  }
   const due = new Date(deadline);
   if (Number.isNaN(due.getTime())) {
     return Number.POSITIVE_INFINITY;
@@ -25,7 +28,7 @@ export function getDaysUntilDeadline(
 export type DeadlineStatus = "overdue" | "attention" | "upcoming" | "none";
 
 export function getDeadlineStatus(
-  deadline: string | undefined,
+  deadline: string | null | undefined,
   now: Date = new Date(),
 ): DeadlineStatus {
   if (!deadline) {
@@ -43,14 +46,17 @@ export function getDeadlineStatus(
 }
 
 export function needsAttention(
-  deadline: string | undefined,
+  deadline: string | null | undefined,
   now: Date = new Date(),
 ): boolean {
   const status = getDeadlineStatus(deadline, now);
   return status === "overdue" || status === "attention";
 }
 
-export function formatDueDate(deadline: string): string {
+export function formatDueDate(deadline: string | null | undefined): string {
+  if (!deadline) {
+    return "No deadline";
+  }
   const due = new Date(deadline);
   if (Number.isNaN(due.getTime())) {
     return "No deadline";
@@ -63,7 +69,7 @@ export function formatDueDate(deadline: string): string {
 }
 
 export function formatDaysRemaining(
-  deadline: string,
+  deadline: string | null | undefined,
   now: Date = new Date(),
 ): string {
   const days = getDaysUntilDeadline(deadline, now);
@@ -83,20 +89,41 @@ export function formatDaysRemaining(
   return `${days} days left`;
 }
 
+/** Pages to read per day to finish by the deadline; null when there is none. */
+export function getPagesPerDay(
+  book: Pick<Book, "totalPages" | "currentPage" | "deadline">,
+  now: Date = new Date(),
+): number | null {
+  const days = getDaysUntilDeadline(book.deadline, now);
+  if (!Number.isFinite(days)) {
+    return null;
+  }
+
+  const remainingPages = Math.max(
+    book.totalPages - (book.currentPage ?? 0),
+    0,
+  );
+  const daysLeft = Math.max(days, 1);
+  return Math.ceil(remainingPages / daysLeft);
+}
+
 export function partitionBooksByDeadline(
   books: Book[],
   now: Date = new Date(),
-): { attention: Book[]; reading: Book[] } {
+): { attention: Book[]; reading: Book[]; noDeadline: Book[] } {
   const attention: Book[] = [];
   const reading: Book[] = [];
+  const noDeadline: Book[] = [];
 
   for (const book of books) {
-    if (needsAttention(book.deadline, now)) {
+    if (!book.deadline) {
+      noDeadline.push(book);
+    } else if (needsAttention(book.deadline, now)) {
       attention.push(book);
     } else {
       reading.push(book);
     }
   }
 
-  return { attention, reading };
+  return { attention, reading, noDeadline };
 }

@@ -6,6 +6,7 @@ import { BookCover } from "@/features/books/components/book-cover";
 import { BookTabs } from "@/features/books/components/book-tabs";
 import { DeadlineBadge } from "@/features/books/components/deadline-badge";
 import { LibraryToggleButton } from "@/features/books/components/library-toggle-button";
+import { PagesPerDay } from "@/features/books/components/pages-per-day";
 import { ProgressLog } from "@/features/books/components/progress-log";
 import { ProgressUpdateForm } from "@/features/books/components/progress-update-form";
 import { ReadingProgress } from "@/features/books/components/reading-progress";
@@ -15,8 +16,9 @@ import { useTheme } from "@/hooks/use-theme";
 export default function BookOverviewScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const theme = useTheme();
-  const { booksById, logsByBookId } = useBookLibrary();
+  const { booksById, logsByBookId, isInLibrary } = useBookLibrary();
   const book = id ? booksById.get(id) : undefined;
+  const inLibrary = book ? isInLibrary(book.id) : false;
 
   return (
     <>
@@ -58,22 +60,29 @@ export default function BookOverviewScreen() {
                 <Text style={[styles.author, { color: theme.textSecondary }]}>
                   {book.author}
                 </Text>
-                <ReadingProgress
-                  currentPage={book.currentPage ?? 0}
-                  totalPages={book.totalPages}
-                />
+                {inLibrary && <PagesPerDay book={book} />}
+                {inLibrary && (
+                  <ReadingProgress
+                    currentPage={book.currentPage ?? 0}
+                    totalPages={book.totalPages}
+                  />
+                )}
                 <DeadlineBadge deadline={book.deadline} />
               </View>
             </View>
 
-            <ProgressUpdateForm
-              key={book.id}
-              bookId={book.id}
-              currentPage={book.currentPage ?? 0}
-              totalPages={book.totalPages}
-            />
+            {inLibrary && (
+              <>
+                <ProgressUpdateForm
+                  key={book.id}
+                  bookId={book.id}
+                  currentPage={book.currentPage ?? 0}
+                  totalPages={book.totalPages}
+                />
 
-            <ProgressLog updates={logsByBookId.get(book.id) ?? []} />
+                <ProgressLog updates={logsByBookId.get(book.id) ?? []} />
+              </>
+            )}
           </ScrollView>
         )}
       </SafeAreaView>

@@ -11,7 +11,7 @@ import { ThemedView } from './themed-view';
 
 // The "(tabs)" route group resolves "/" to its index screen.
 const HOME_HREF = '/' as Href;
-const EXPLORE_HREF = '/explore';
+const SEARCH_HREF = '/search';
 
 export default function AppTabs() {
   const pathname = usePathname();
@@ -25,8 +25,8 @@ export default function AppTabs() {
           isFocused={pathname === '/' || pathname === '/index'}>
           Home
         </TabButton>
-        <TabButton href={EXPLORE_HREF} isFocused={pathname === '/explore'}>
-          Explore
+        <TabButton href={SEARCH_HREF} isFocused={pathname === '/search'}>
+          Search
         </TabButton>
       </CustomTabList>
     </View>

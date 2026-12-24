@@ -15,7 +15,7 @@ export default function HomeScreen() {
   const books = Array.from(booksById.values()).filter((book) =>
     isInLibrary(book.id),
   );
-  const { attention, reading } = partitionBooksByDeadline(books);
+  const { attention, reading, noDeadline } = partitionBooksByDeadline(books);
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -68,6 +68,17 @@ export default function HomeScreen() {
         <BookList
           title="Currently Reading"
           books={reading}
+          onBookPress={(book) => openBook(book.id)}
+        />
+        <BookList
+          title="No Deadline"
+          subtitle="Read at your own pace"
+          books={noDeadline}
+          emptyState={{
+            title: "Nothing without a deadline",
+            description:
+              "Books you add without a deadline will show up here.",
+          }}
           onBookPress={(book) => openBook(book.id)}
         />
       </ScrollView>

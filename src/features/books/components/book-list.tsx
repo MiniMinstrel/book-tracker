@@ -7,6 +7,7 @@ import { useTheme } from "@/hooks/use-theme";
 type BookListProps = {
   title: string;
   subtitle?: string;
+  emptyState?: { title: string; description: string };
   books: Book[];
   tone?: "default" | "attention";
   onBookPress?: (book: Book) => void;
@@ -15,6 +16,7 @@ type BookListProps = {
 export function BookList({
   title,
   subtitle,
+  emptyState,
   books,
   tone = "default",
   onBookPress,
@@ -69,13 +71,15 @@ export function BookList({
       {books.length === 0 ? (
         <View style={[styles.emptyCard, { backgroundColor: theme.surface }]}>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>
-            {isAttention ? "All caught up" : "Your shelf is empty"}
+            {emptyState?.title ??
+              (isAttention ? "All caught up" : "Your shelf is empty")}
           </Text>
           <Text
             style={[styles.emptyDescription, { color: theme.textSecondary }]}>
-            {isAttention
-              ? "No deadlines are approaching."
-              : "Add a book to start tracking your reading progress."}
+            {emptyState?.description ??
+              (isAttention
+                ? "No deadlines are approaching."
+                : "Add a book to start tracking your reading progress.")}
           </Text>
         </View>
       ) : (

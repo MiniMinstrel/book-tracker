@@ -7,20 +7,65 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    // Main surfaces
+    background: '#F7F3EA',
+    backgroundElement: '#EAE2D3',
+    backgroundSelected: '#DDD2C0',
+    surface: '#FFFCF6',
+    surfaceElevated: '#FFFFFF',
+
+    // Text
+    text: '#40372F',
+    textSecondary: '#82776B',
+    textMuted: '#A69A8D',
+
+    // Brand colors
+    primary: '#A66F50',
+    primaryLight: '#EAD5C5',
+    secondary: '#65765B',
+    secondaryLight: '#E1E8DA',
+
+    // Status colors
+    success: '#65765B',
+    warning: '#B88949',
+    error: '#B65F50',
+
+    // Borders and accents
+    border: '#E2D9CB',
+    divider: '#EAE2D3',
+    tint: '#A66F50',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    // Main surfaces
+    background: '#211F1B',
+    backgroundElement: '#302C26',
+    backgroundSelected: '#403930',
+    surface: '#39332C',
+    surfaceElevated: '#474037',
+
+    // Text
+    text: '#F0E9DC',
+    textSecondary: '#B8AD9F',
+    textMuted: '#8F8375',
+
+    // Brand colors
+    primary: '#C18A68',
+    primaryLight: '#594234',
+    secondary: '#91A184',
+    secondaryLight: '#394536',
+
+    // Status colors
+    success: '#91A184',
+    warning: '#D2AA6D',
+    error: '#D18170',
+
+    // Borders and accents
+    border: '#4B433A',
+    divider: '#403930',
+    tint: '#C18A68',
   },
 } as const;
 

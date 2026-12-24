@@ -1,5 +1,12 @@
 import type { Book } from "../types/book";
 
+/** Builds an end-of-local-day deadline a given number of days from today. */
+function deadlineInDays(days: number): string {
+    const now = new Date();
+    const due = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 23, 59);
+    return due.toISOString();
+}
+
 export const mockBooks: Book[] = [
     {
         id: "book-1",
@@ -9,6 +16,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#F5E8D0",
         totalPages: 300,
         currentPage: 150,
+        deadline: deadlineInDays(-1),
     },
     {
         id: "book-2",
@@ -18,6 +26,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#FFF1D9",
         totalPages: 400,
         currentPage: 200,
+        deadline: deadlineInDays(2),
     },
     {
         id: "book-3",
@@ -27,6 +36,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#FFFFFF",
         totalPages: 350,
         currentPage: 175,
+        deadline: deadlineInDays(7),
     },
     {
         id: "book-4",
@@ -36,6 +46,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#E8C9A7",
         totalPages: 400,
         currentPage: 200,
+        deadline: deadlineInDays(10),
     },
     {
         id: "book-5",
@@ -45,6 +56,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#F1D7B5",
         totalPages: 450,
         currentPage: 225,
+        deadline: deadlineInDays(14),
     },
     {
         id: "book-6",
@@ -54,6 +66,7 @@ export const mockBooks: Book[] = [
         coverTextColor: "#FFF1D9",
         totalPages: 300,
         currentPage: 150,
+        deadline: deadlineInDays(21),
     },
     {
         id: "book-7",
@@ -63,5 +76,6 @@ export const mockBooks: Book[] = [
         coverTextColor: "#E8C9A7",
         totalPages: 350,
         currentPage: 175,
+        deadline: deadlineInDays(30),
     },
 ];

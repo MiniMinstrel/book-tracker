@@ -6,32 +6,61 @@ import { useTheme } from "@/hooks/use-theme";
 
 type BookListProps = {
   title: string;
+  subtitle?: string;
   books: Book[];
+  tone?: "default" | "attention";
   onBookPress?: (book: Book) => void;
 };
 
-export function BookList({ title, books, onBookPress }: BookListProps) {
+export function BookList({
+  title,
+  subtitle,
+  books,
+  tone = "default",
+  onBookPress,
+}: BookListProps) {
   const theme = useTheme();
+  const isAttention = tone === "attention";
+
+  const description =
+    books.length === 0
+      ? isAttention
+        ? "Nothing due soon"
+        : "No books yet"
+      : subtitle ??
+        (isAttention
+          ? "Due soon — make time to finish"
+          : "Pick up where you left off");
 
   return (
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <View>
-          <Text style={[styles.sectionTitle, { color: theme.text }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: isAttention ? theme.error : theme.text },
+            ]}>
             {title}
           </Text>
           <Text style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
-            {books.length === 0
-              ? "No books yet"
-              : "Pick up where you left off"}
+            {description}
           </Text>
         </View>
         <View
           style={[
             styles.countBadge,
-            { backgroundColor: theme.backgroundElement },
+            {
+              backgroundColor: isAttention
+                ? theme.error
+                : theme.backgroundElement,
+            },
           ]}>
-          <Text style={[styles.countBadgeText, { color: theme.text }]}>
+          <Text
+            style={[
+              styles.countBadgeText,
+              { color: isAttention ? theme.surfaceElevated : theme.text },
+            ]}>
             {books.length}
           </Text>
         </View>
@@ -40,11 +69,13 @@ export function BookList({ title, books, onBookPress }: BookListProps) {
       {books.length === 0 ? (
         <View style={[styles.emptyCard, { backgroundColor: theme.surface }]}>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>
-            Your shelf is empty
+            {isAttention ? "All caught up" : "Your shelf is empty"}
           </Text>
           <Text
             style={[styles.emptyDescription, { color: theme.textSecondary }]}>
-            Add a book to start tracking your reading progress.
+            {isAttention
+              ? "No deadlines are approaching."
+              : "Add a book to start tracking your reading progress."}
           </Text>
         </View>
       ) : (

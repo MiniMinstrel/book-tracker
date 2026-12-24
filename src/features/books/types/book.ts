@@ -6,4 +6,5 @@ export interface Book {
     coverTextColor: string;
     totalPages: number;
     currentPage?: number;
+    deadline: string;
 }

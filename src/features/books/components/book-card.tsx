@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { BookCover } from "@/features/books/components/book-cover";
+import { DeadlineBadge } from "@/features/books/components/deadline-badge";
 import { ReadingProgress } from "@/features/books/components/reading-progress";
 import type { Book } from "@/features/books/types/book";
 import { useTheme } from "@/hooks/use-theme";
@@ -36,6 +37,7 @@ export function BookCard({ book, onPress }: BookCardProps) {
           currentPage={book.currentPage ?? 0}
           totalPages={book.totalPages}
         />
+        <DeadlineBadge deadline={book.deadline} />
       </View>
     </Pressable>
   );

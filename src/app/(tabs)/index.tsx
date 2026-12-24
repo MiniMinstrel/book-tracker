@@ -1,23 +1,31 @@
+import { router } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BookList } from "@/features/books/components/book-list";
-import { getDashboardData } from "@/features/dashboard/data/get-dashboard-data";
+import { useBookLibrary } from "@/features/books/state/book-library";
+import { partitionBooksByDeadline } from "@/features/books/utils/deadline";
 
 import { useTheme } from "@/hooks/use-theme";
 
 export default function HomeScreen() {
   const theme = useTheme();
+  const { booksById, isInLibrary } = useBookLibrary();
 
-  // All dashboard data comes from the feature hook.
-  const { booksById } = getDashboardData();
-  const books = Array.from(booksById.values());
+  const books = Array.from(booksById.values()).filter((book) =>
+    isInLibrary(book.id),
+  );
+  const { attention, reading } = partitionBooksByDeadline(books);
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
+
+  function openBook(id: string) {
+    router.push({ pathname: "/book/[id]/overview", params: { id } });
+  }
 
   return (
     <SafeAreaView
@@ -51,7 +59,17 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <BookList title="Currently Reading" books={books} />
+        <BookList
+          title="Needs Attention"
+          books={attention}
+          tone="attention"
+          onBookPress={(book) => openBook(book.id)}
+        />
+        <BookList
+          title="Currently Reading"
+          books={reading}
+          onBookPress={(book) => openBook(book.id)}
+        />
       </ScrollView>
     </SafeAreaView>
   );
